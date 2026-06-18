@@ -16,7 +16,7 @@ public class Base64 {
         return encoder.encodeToString(input);
     }
 
-    public String decode(String base64) {
-        return new String(decoder.decode(base64));
+    public byte[] decodeToBytes(String base64) {
+        return decoder.decode(base64);
     }
 }

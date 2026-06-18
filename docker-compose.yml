@@ -26,12 +26,20 @@ services:
     ports:
       - "9092:9092"
 
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+
   kafka-demo:
     build: .
     container_name: kafka-demo
     depends_on:
       - kafka
+      - redis
     environment:
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      SPRING_DATA_REDIS_HOST: redis
     ports:
       - "8081:8080"
